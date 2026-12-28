@@ -22,35 +22,35 @@ disable_splash=1
 # This, along with the Raspberry Pi "x" firmware is needed for the camera
 # to work. The Raspberry Pi "x" firmware is selected via the Buildroot
 # configuration. See Target packages->Hardware handling->Firmware.
-gpu_mem=192
+gpu_mem=32
 
-# Enable I2C and SPI
-dtparam=i2c_arm=on
+# Disable I2C and enable SPI
+dtparam=i2c_arm=off
 dtparam=spi=on
 
-# Enable audio (loads snd_bcm3825)
-dtparam=audio=on
+# Disable audio (loads snd_bcm3825)
+dtparam=audio=off
 
-# Automatically load overlays for detected cameras
-camera_auto_detect=1
+# No load overlays for detected cameras
+camera_auto_detect=0
 
-# Automatically load overlays for detected DSI displays
-display_auto_detect=1
+# No load overlays for detected DSI displays
+display_auto_detect=0
 
-# Enable DRM VC4 V3D driver - but don't use default 256MB CMA size
-dtoverlay=vc4-kms-v3d,cma-128
-max_framebuffers=2
+## Enable DRM VC4 V3D driver - but don't use default 256MB CMA size
+#dtoverlay=vc4-kms-v3d,cma-128
+#max_framebuffers=2
 
-# Don't have the firmware create an initial video= setting in cmdline.txt.
-# Use the kernel's default instead.
-disable_fw_kms_setup=1
+## Don't have the firmware create an initial video= setting in cmdline.txt.
+## Use the kernel's default instead.
+#disable_fw_kms_setup=1
 
 # Comment this in or modify to enable OneWire
 # NOTE: check that the overlay that you specify is in the boot partition or
 #       this won't work.
 #dtoverlay=w1-gpio-pullup,gpiopin=4
 
-# USB host mode: the GND10 plugs into the USB-A port on the 3A+
+# USB host mode: the GND10 plugs into the USB-A port on the RPi3
 # (or via an OTG adapter on the Zero 2 W)
 dtoverlay=dwc2,dr_mode=host
 
